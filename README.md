@@ -21,3 +21,5 @@ pip install -r requirements.txt
 ```
 
 Далі див. README у папці відповідної роботи.
+
+Контрольна робота (веб-сервер + REST API + Docker + CI) — в окремому репозиторії `network-programming-kr`.
