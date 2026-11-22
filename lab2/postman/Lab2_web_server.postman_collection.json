@@ -1,0 +1,45 @@
+{
+  "info": {
+    "name": "ЛБ2 - веб-сервер Flask",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Hello World",
+      "request": {"method": "GET", "url": "http://127.0.0.1:8000/"}
+    },
+    {
+      "name": "Статичний курс (текст)",
+      "request": {"method": "GET", "url": "http://127.0.0.1:8000/currency?key=value"}
+    },
+    {
+      "name": "Курс на сьогодні (JSON)",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://127.0.0.1:8000/currency?today"
+      }
+    },
+    {
+      "name": "Курс на вчора (XML)",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Content-Type", "value": "application/xml"}],
+        "url": "http://127.0.0.1:8000/currency?yesterday"
+      }
+    },
+    {
+      "name": "Зберегти повідомлення (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "text/plain"}],
+        "body": {"mode": "raw", "raw": "Привіт, сервере!"},
+        "url": "http://127.0.0.1:8000/messages"
+      }
+    },
+    {
+      "name": "Переглянути повідомлення",
+      "request": {"method": "GET", "url": "http://127.0.0.1:8000/messages"}
+    }
+  ]
+}
