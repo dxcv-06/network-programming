@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "ЛБ3 - REST API каталогу товарів",
+    "description": "Basic Auth налаштовано на рівні колекції (admin / admin123).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {"key": "username", "value": "admin", "type": "string"},
+      {"key": "password", "value": "admin123", "type": "string"}
+    ]
+  },
+  "item": [
+    {
+      "name": "GET /items - всі товари",
+      "request": {"method": "GET", "url": "{{base_url}}/items"}
+    },
+    {
+      "name": "POST /items - додати товар",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Keyboard\",\n  \"price\": 1200,\n  \"color\": \"white\",\n  \"weight\": 0.8\n}"},
+        "url": "{{base_url}}/items"
+      }
+    },
+    {
+      "name": "PUT /items - оновити кілька товарів",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "[\n  {\"id\": 1, \"price\": 31000},\n  {\"id\": 3, \"color\": \"white\"}\n]"},
+        "url": "{{base_url}}/items"
+      }
+    },
+    {
+      "name": "DELETE /items - видалити всі товари",
+      "request": {"method": "DELETE", "url": "{{base_url}}/items"}
+    },
+    {
+      "name": "GET /items/1 - один товар",
+      "request": {"method": "GET", "url": "{{base_url}}/items/1"}
+    },
+    {
+      "name": "PUT /items/1 - оновити товар",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"price\": 29999\n}"},
+        "url": "{{base_url}}/items/1"
+      }
+    },
+    {
+      "name": "DELETE /items/1 - видалити товар",
+      "request": {"method": "DELETE", "url": "{{base_url}}/items/1"}
+    },
+    {
+      "name": "GET /items без авторизації (401)",
+      "request": {"auth": {"type": "noauth"}, "method": "GET", "url": "{{base_url}}/items"}
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://127.0.0.1:8000"}
+  ]
+}
