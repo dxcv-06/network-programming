@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "ЛБ1 - курс валют НБУ",
+    "description": "Запити до API НБУ. Змінні start/end заповнюються автоматично (попередній тиждень) у Pre-request Script колекції.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// попередній тиждень: з (сьогодні - 7 днів) по (сьогодні - 1 день)",
+          "function fmt(d) {",
+          "    const mm = String(d.getMonth() + 1).padStart(2, '0');",
+          "    const dd = String(d.getDate()).padStart(2, '0');",
+          "    return '' + d.getFullYear() + mm + dd;",
+          "}",
+          "const today = new Date();",
+          "const start = new Date(today); start.setDate(today.getDate() - 7);",
+          "const end = new Date(today); end.setDate(today.getDate() - 1);",
+          "pm.collectionVariables.set('start', fmt(start));",
+          "pm.collectionVariables.set('end', fmt(end));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "USD за попередній тиждень",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://bank.gov.ua/NBU_Exchange/exchange_site?start={{start}}&end={{end}}&valcode=usd&sort=exchangedate&order=asc&json",
+          "protocol": "https",
+          "host": ["bank", "gov", "ua"],
+          "path": ["NBU_Exchange", "exchange_site"],
+          "query": [
+            {"key": "start", "value": "{{start}}"},
+            {"key": "end", "value": "{{end}}"},
+            {"key": "valcode", "value": "usd"},
+            {"key": "sort", "value": "exchangedate"},
+            {"key": "order", "value": "asc"},
+            {"key": "json", "value": null}
+          ]
+        }
+      }
+    },
+    {
+      "name": "EUR за попередній тиждень",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://bank.gov.ua/NBU_Exchange/exchange_site?start={{start}}&end={{end}}&valcode=eur&sort=exchangedate&order=asc&json",
+          "protocol": "https",
+          "host": ["bank", "gov", "ua"],
+          "path": ["NBU_Exchange", "exchange_site"],
+          "query": [
+            {"key": "start", "value": "{{start}}"},
+            {"key": "end", "value": "{{end}}"},
+            {"key": "valcode", "value": "eur"},
+            {"key": "sort", "value": "exchangedate"},
+            {"key": "order", "value": "asc"},
+            {"key": "json", "value": null}
+          ]
+        }
+      }
+    },
+    {
+      "name": "USD на конкретну дату",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&date={{end}}&json",
+          "protocol": "https",
+          "host": ["bank", "gov", "ua"],
+          "path": ["NBUStatService", "v1", "statdirectory", "exchange"],
+          "query": [
+            {"key": "valcode", "value": "USD"},
+            {"key": "date", "value": "{{end}}"},
+            {"key": "json", "value": null}
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {"key": "start", "value": ""},
+    {"key": "end", "value": ""}
+  ]
+}
