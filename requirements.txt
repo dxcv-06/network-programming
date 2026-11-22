@@ -1,0 +1,7 @@
+requests>=2.32
+matplotlib>=3.9
+flask>=3.0
+telethon>=1.36
+python-telegram-bot>=21.0
+pytest>=8.0
+pytest-cov>=5.0

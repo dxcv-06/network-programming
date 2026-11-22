@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# runtime data (створюються під час запуску)
+lab2/messages.txt
+lab2/messages.db
+lab3/shop.db
+lab4/received/
+*.session
+*.session-journal
+.env
