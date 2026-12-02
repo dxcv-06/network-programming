@@ -21,3 +21,7 @@ lab4/received/
 *.session
 *.session-journal
 .env
+
+# файли локального режиму Postman (створюються при відкритті теки в Postman)
+lab1/postman/.postman/
+lab1/postman/postman/

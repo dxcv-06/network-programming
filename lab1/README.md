@@ -40,6 +40,10 @@ GET https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&dat
 
 Дати `start` і `end` (попередній тиждень) обчислюються автоматично у Pre-request Script колекції.
 
+Результат (запуск 02.12.2026): `200 OK`, курс USD з 25.11.2026 - тобто за попередні 7 днів:
+
+![Запит у Postman](postman_usd_week.png)
+
 ## 2. requests
 
 ```
